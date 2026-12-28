@@ -40,7 +40,9 @@ _To be answered by you. The gaps below are the ones I'd check first._
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
-> Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
+> Based on 11 viewer interviews, one focus group (6 participants), 10 bug reports, and segment data showing Casual Browsers churn 14 points less when Spotlight-exposed, I believe that **keeping watchlists and resume positions in sync across mobile and Smart TV** for **Casual Browsers** will result in **more started titles being finished**, as measured by a **[X%] increase in cross-device completion rate** (titles started on one device and finished within 14 days). I will protect **Smart TV buffer drop-out rate** and **Casual Browser cancellation rate** and will make a go/no-go decision after **eight weeks post-launch, against a matched non-exposed baseline**.
+>
+> _Full hypothesis and metrics: `03-analytics/hypothesis-and-metrics.md`. The [X%] placeholder awaits a completion baseline._
 
 ## Link to full artifact
 
