@@ -13,10 +13,10 @@
 - **Friction, the main barrier (moment of misery) stopping them:** Discovery breaks down. With roughly 15,000 titles, search only matches exact titles and recommendations feel repetitive, so users scroll for a long time and start nothing. When they do start, progress does not carry across devices and TV playback can drop to the home screen.
 
 - **External tools the user is forced to use:**
-  - **Another streaming app.** Participants switched to it after TV playback dropped to the home screen (BUG-1042).
+  - **YouTube.** Raj (UXR-08) switched to it after playback froze and dropped to the home screen (BUG-1042). It is the only competitor named in the research.
   - **A competitor's hand-picked emails.** One lapsed subscriber cited these as the reason to keep watching elsewhere.
   - **Friends and word of mouth.** Several participants prefer human curation or recommendations from friends to in-product recommendations.
-  - _[GAP: Competitor names and the specific features that pull users away are not in the research notes. Add them before this section can support a competitive comparison.]_
+  - _[UNVERIFIED: Netflix, Apple TV, and Prime Video are plausible alternatives but are not named in the research. Treat them as hypotheses until a participant confirms them. The lapsed subscriber (UXR-04) names no service, and the research doesn't say which features pull users away.]_
 
 - **The process, the 3–5 manual steps they take:**
   1. Open the app and scroll the catalog looking for something, using search only if they already know the title.
@@ -60,7 +60,7 @@ Built from the Exercise 1 executive summary. Each stage replaces a current worka
 | 4. Switch device | Restarts the title or loses the list on the other device | Watchlist and resume position follow the viewer across mobile and TV | Watchlist sync (BUG-1058, Critical); resume sync (BUG-1061) | UXR-06, UXR-11 |
 | 5. Finish or leave | Leaves unfinished, or sees finished titles still in Continue Watching | The title is finished, and Continue Watching shows only unfinished titles | Continue Watching timing (BUG-1121) | UXR-11, BUG-1121 |
 
-**Competitive edge (status quo to future state):** Competitors win today where StreamLine leaves a gap: friends, a competitor's hand-picked emails, and another app after playback fails. The future state moves each of those workarounds inside the product, so the viewer has no reason to leave for them. [Competitor names and the features that pull users away are still not in the research. Add them before claiming a competitive advantage.]
+**Competitive edge (status quo to future state):** Competitors win today where StreamLine leaves a gap: friends, a competitor's hand-picked emails, and another app after playback fails. The future state moves each of those workarounds inside the product, so the viewer has no reason to leave for them. [Only YouTube is evidenced (UXR-08). Netflix, Apple TV, and Prime Video are unverified. Confirm them with participants before claiming a competitive advantage over any of them.]
 
 **Hypotheses to validate:** Fixing sync and playback keeps viewers who already started (Stage 3 and 4). Mood browsing and curated picks help viewers start (Stages 1 and 2). Both are assumptions until tested.
 
