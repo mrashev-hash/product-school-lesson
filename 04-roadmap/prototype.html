@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight · Watchlist & Resume Sync Prototype</title>
+<style>
+  :root {
+    --bg:#f8fafc; --card:#ffffff; --panel:#eef2f7; --ink:#0f172a; --muted:#475569; --line:#cbd5e1;
+    --accent:#1d4ed8; --accent-ink:#ffffff;
+    --ok-bg:#d1fae5; --ok-ink:#065f46;
+    --warn-bg:#fef3c7; --warn-ink:#92400e;
+    --bar:#1d4ed8; --track:#e2e8f0;
+  }
+  [data-theme="dark"] {
+    --bg:#0b1220; --card:#111a2e; --panel:#1a2540; --ink:#e2e8f0; --muted:#94a3b8; --line:#334155;
+    --accent:#93c5fd; --accent-ink:#0b1220;
+    --ok-bg:#064e3b; --ok-ink:#a7f3d0;
+    --warn-bg:#451a03; --warn-ink:#fde68a;
+    --bar:#93c5fd; --track:#1e293b;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1100px; margin:0 auto; padding:24px 18px 56px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:17px; margin:0; }
+  h3 { font-size:14px; margin:14px 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .sub { color:var(--muted); margin:0; max-width:70ch; }
+  button, select, input { font:inherit; }
+  button { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:8px; padding:7px 12px; cursor:pointer; }
+  button.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); font-weight:600; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .top-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  .guide { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:18px 0; }
+  .guide ol { margin:6px 0 0; padding-left:20px; }
+  .guide li { margin:3px 0; }
+  .devices { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:18px; }
+  .device { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .dev-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .chip { font-size:12.5px; font-weight:600; padding:3px 9px; border-radius:999px; background:var(--panel); color:var(--ink); }
+  .chip.ok { background:var(--ok-bg); color:var(--ok-ink); }
+  .chip.warn { background:var(--warn-bg); color:var(--warn-ink); }
+  .status { margin:10px 0 2px; font-weight:600; }
+  .status.ok { color:var(--ok-ink); }
+  .status.warn { color:var(--warn-ink); }
+  .title-card { border:1px solid var(--line); border-radius:10px; padding:12px; margin:8px 0; background:var(--panel); }
+  .title-card .name { font-weight:700; font-size:16px; }
+  .muted { color:var(--muted); font-size:13.5px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+  label { display:block; font-size:13.5px; color:var(--muted); margin-top:6px; }
+  select { width:100%; margin-top:4px; padding:7px 9px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  .pb { border-top:1px dashed var(--line); margin-top:10px; padding-top:8px; }
+  .msg { min-height:1.5em; margin:8px 0 0; font-size:14px; }
+  ul.list { list-style:none; padding:0; margin:0; }
+  ul.list li { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px; display:grid; grid-template-columns:1fr auto; gap:6px 10px; align-items:center; }
+  .bar { grid-column:1 / -1; height:8px; background:var(--track); border-radius:999px; overflow:hidden; }
+  .bar > span { display:block; height:100%; background:var(--bar); }
+  .empty { color:var(--muted); font-size:14px; margin:6px 0; }
+  .foot { margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .note { color:var(--muted); font-size:13px; margin-top:20px; }
+  code { font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div>
+    <h1>Watchlist & Resume Sync · Prototype</h1>
+    <p class="sub">Two devices, one profile. Save a title or pause a title on one device and check the other. Built from the PRD in <code>04-roadmap/roadmap-prd-prototype.md</code>.</p>
+  </div>
+  <div class="top-actions">
+    <button type="button" id="theme" aria-pressed="false">Dark mode</button>
+    <button type="button" id="reset">Reset demo</button>
+  </div>
+</header>
+
+<section class="guide" aria-label="Demo steps">
+  <strong>Try the core flow (the moment of misery):</strong>
+  <ol>
+    <li>Click <em>Go offline</em> on the Smart TV. Then save <em>Harbour Lights</em> on the Phone. The Phone says it will appear on the TV when it reconnects.</li>
+    <li>Click <em>Go online</em> on the Smart TV. <em>Harbour Lights</em> appears in its watchlist.</li>
+    <li>On the Smart TV, move the play position to 40:12 and click <em>Pause and save position</em>.</li>
+    <li>On the Phone, click <em>Resume at 40:12</em>. The title opens at the same spot.</li>
+    <li>Optional: take the Phone offline, save a title, and watch the status read <em>Waiting to sync</em>. Go online again to clear it.</li>
+  </ol>
+</section>
+
+<section class="devices" id="devices" aria-label="Devices"></section>
+
+<p class="note">Prototype only. Two devices are simulated in one page with shared state. There is no backend, no login, and no real playback. Resume is a stored timestamp. Last write wins on conflicts. The "Synced" label appears only when no changes are pending.</p>
+
+</main>
+
+<script>
+(function () {
+  var TITLES = [
+    { id: 'harbour', name: 'Harbour Lights', runtime: 6720 },
+    { id: 'quiet',   name: 'Quiet Sunday',   runtime: 5400 },
+    { id: 'river',   name: 'The River Map',  runtime: 3300 }
+  ];
+  var DEVICES = { phone: 'Phone', tv: 'Smart TV' };
+  var server, devs, ui;
+
+  function fresh() {
+    server = { watch: {}, resume: {} };
+    devs = {};
+    ui = {};
+    Object.keys(DEVICES).forEach(function (d) {
+      devs[d] = { online: true, watch: {}, resume: {}, queue: [], synced: null };
+      ui[d] = { title: 'harbour', pos: 0, msg: '' };
+    });
+  }
+
+  function titleOf(id) { return TITLES.filter(function (t) { return t.id === id; })[0]; }
+  function runtimeOf(id) { return titleOf(id).runtime; }
+  function other(d) { return d === 'phone' ? 'tv' : 'phone'; }
+  function now() { return Date.now(); }
+  function clockTime() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+  function fmt(s) {
+    s = Math.floor(s);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return h ? h + ':' + p(m) + ':' + p(x) : m + ':' + p(x);
+  }
+
+  // Last write wins by timestamp.
+  function lww(map, id, val) {
+    if (!map[id] || val.ts >= map[id].ts) map[id] = val;
+  }
+
+  function pendingCount(d) { return devs[d].queue.length; }
+
+  function syncAll() {
+    // 1. Online devices push their queued changes to the server.
+    Object.keys(DEVICES).forEach(function (d) {
+      if (!devs[d].online || !devs[d].queue.length) return;
+      devs[d].queue.forEach(function (c) {
+        if (c.type === 'watch') lww(server.watch, c.id, { on: c.on, ts: c.ts });
+        else lww(server.resume, c.id, { pos: c.pos, ts: c.ts });
+      });
+      devs[d].queue = [];
+      devs[d].synced = clockTime();
+    });
+    // 2. Online devices pull the server state.
+    Object.keys(DEVICES).forEach(function (d) {
+      if (!devs[d].online) return;
+      Object.keys(server.watch).forEach(function (id) { lww(devs[d].watch, id, { on: server.watch[id].on, ts: server.watch[id].ts }); });
+      Object.keys(server.resume).forEach(function (id) { lww(devs[d].resume, id, { pos: server.resume[id].pos, ts: server.resume[id].ts }); });
+      devs[d].synced = clockTime();
+    });
+  }
+
+  function queue(d, change) {
+    devs[d].queue.push(change);
+    if (change.type === 'watch') lww(devs[d].watch, change.id, { on: change.on, ts: change.ts });
+    else lww(devs[d].resume, change.id, { pos: change.pos, ts: change.ts });
+    syncAll();
+  }
+
+  function isSaved(d, id) { return !!(devs[d].watch[id] && devs[d].watch[id].on); }
+
+  function saveToggle(d, id) {
+    var on = !isSaved(d, id);
+    queue(d, { type: 'watch', id: id, on: on, ts: now() });
+    var o = other(d), label = DEVICES[o], lbl = DEVICES[d];
+    if (!on) {
+      ui[d].msg = 'Removed from watchlist.';
+    } else if (pendingCount(d)) {
+      ui[d].msg = 'Saved on this ' + lbl + '. Waiting to sync.';
+    } else if (!devs[o].online) {
+      ui[d].msg = 'Saved. Will appear on ' + label + ' when it reconnects.';
+    } else if (isSaved(o, id)) {
+      ui[d].msg = 'Saved. On your ' + label + ' now.';
+    } else {
+      ui[d].msg = 'Saved. Will appear on ' + label + ' shortly.';
+    }
+  }
+
+  function pauseHere(d) {
+    var id = ui[d].title, pos = ui[d].pos;
+    queue(d, { type: 'resume', id: id, pos: pos, ts: now() });
+    var o = other(d), label = DEVICES[o];
+    if (pendingCount(d)) {
+      ui[d].msg = 'Position saved at ' + fmt(pos) + ' on this ' + DEVICES[d] + '. Waiting to sync.';
+    } else if (!devs[o].online) {
+      ui[d].msg = 'Position saved at ' + fmt(pos) + '. ' + label + ' can resume when it reconnects.';
+    } else {
+      ui[d].msg = 'Position saved at ' + fmt(pos) + '. ' + label + ' can resume it now.';
+    }
+  }
+
+  function resumeHere(d) {
+    var id = ui[d].title, entry = devs[d].resume[id];
+    if (!entry) return;
+    var rt = runtimeOf(id);
+    if (entry.pos >= rt) {
+      ui[d].pos = 0;
+      ui[d].msg = 'Saved position was past the end. Starting from 0:00.';
+    } else {
+      ui[d].pos = entry.pos;
+      ui[d].msg = 'Resumed at ' + fmt(entry.pos) + ' on ' + DEVICES[d] + '.';
+    }
+  }
+
+  function toggleOnline(d) {
+    devs[d].online = !devs[d].online;
+    syncAll();
+    ui[d].msg = devs[d].online ? 'Back online. Synced.' : 'Offline. Changes will wait.';
+  }
+
+  function renderDevice(d) {
+    var dev = devs[d], u = ui[d], id = u.title, t = titleOf(id), rt = t.runtime;
+    var pending = pendingCount(d);
+    var statusText, statusClass;
+    if (pending) { statusText = 'Waiting to sync (' + pending + ')'; statusClass = 'warn'; }
+    else if (!dev.online) { statusText = 'Offline. Last synced ' + (dev.synced || 'never'); statusClass = 'warn'; }
+    else if (dev.synced) { statusText = 'Synced ' + dev.synced; statusClass = 'ok'; }
+    else { statusText = 'Not synced yet'; statusClass = 'warn'; }
+
+    var saved = isSaved(d, id);
+    var entry = dev.resume[id];
+    var resumeBtn = entry && entry.pos > 0
+      ? '<button type="button" data-act="resume" data-d="' + d + '">Resume at ' + fmt(entry.pos) + '</button>'
+      : '';
+
+    var options = TITLES.map(function (x) {
+      return '<option value="' + x.id + '"' + (x.id === id ? ' selected' : '') + '>' + x.name + '</option>';
+    }).join('');
+
+    var savedIds = Object.keys(dev.watch).filter(function (k) { return dev.watch[k].on; });
+    var listHtml = savedIds.length
+      ? '<ul class="list">' + savedIds.map(function (sid) {
+          var st = titleOf(sid), r = dev.resume[sid], pos = r ? r.pos : 0;
+          var pct = Math.min(100, Math.round((pos / st.runtime) * 100));
+          return '<li>' +
+            '<div><strong>' + st.name + '</strong><div class="muted">' + (r ? 'Resume at ' + fmt(pos) : 'Not started') + '</div></div>' +
+            '<button type="button" data-act="remove" data-d="' + d + '" data-id="' + sid + '">Remove</button>' +
+            '<div class="bar" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+            '</li>';
+        }).join('') + '</ul>'
+      : '<p class="empty">Nothing saved yet.</p>';
+
+    return '' +
+      '<article class="device" aria-labelledby="h-' + d + '">' +
+        '<div class="dev-head">' +
+          '<h2 id="h-' + d + '">' + DEVICES[d] + '</h2>' +
+          '<span class="chip ' + (dev.online ? 'ok' : 'warn') + '">' + (dev.online ? 'Online' : 'Offline') + '</span>' +
+        '</div>' +
+        '<p class="status ' + statusClass + '" role="status">' + statusText + '</p>' +
+
+        '<h3>Entry point: title detail</h3>' +
+        '<label>Title <select data-act="title" data-d="' + d + '">' + options + '</select></label>' +
+        '<div class="title-card"><div class="name">' + t.name + '</div><div class="muted">Runtime ' + fmt(rt) + '</div></div>' +
+        '<div class="row">' +
+          '<button type="button" class="primary" data-act="save" data-d="' + d + '">' + (saved ? 'Remove from watchlist' : 'Save to watchlist') + '</button>' +
+          resumeBtn +
+        '</div>' +
+        '<div class="pb">' +
+          '<label for="pos-' + d + '">Play position: <span id="posv-' + d + '">' + fmt(u.pos) + '</span></label>' +
+          '<input id="pos-' + d + '" type="range" min="0" max="' + rt + '" step="1" value="' + u.pos + '" data-act="pos" data-d="' + d + '">' +
+          '<div class="row"><button type="button" data-act="pause" data-d="' + d + '">Pause and save position</button></div>' +
+        '</div>' +
+        '<p class="msg" role="status">' + (u.msg || '') + '</p>' +
+
+        '<h3>Core: watchlist on this ' + DEVICES[d] + '</h3>' +
+        listHtml +
+
+        '<div class="foot">' +
+          '<span class="muted">' + (dev.online ? 'Connected' : 'Disconnected') + '</span>' +
+          '<button type="button" data-act="online" data-d="' + d + '">' + (dev.online ? 'Go offline' : 'Go online') + '</button>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderAll() {
+    document.getElementById('devices').innerHTML = Object.keys(DEVICES).map(renderDevice).join('');
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-act'), d = el.getAttribute('data-d');
+    if (act === 'save') saveToggle(d, ui[d].title);
+    else if (act === 'pause') pauseHere(d);
+    else if (act === 'resume') resumeHere(d);
+    else if (act === 'remove') saveToggle(d, el.getAttribute('data-id'));
+    else if (act === 'online') toggleOnline(d);
+    else return;
+    renderAll();
+  });
+
+  document.addEventListener('change', function (e) {
+    var el = e.target;
+    if (el.getAttribute('data-act') !== 'title') return;
+    var d = el.getAttribute('data-d');
+    ui[d].title = el.value;
+    var entry = devs[d].resume[el.value];
+    ui[d].pos = entry ? entry.pos : 0;
+    ui[d].msg = '';
+    renderAll();
+  });
+
+  // Slider moves update the label only, so dragging isn't interrupted by a re-render.
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (el.getAttribute('data-act') !== 'pos') return;
+    var d = el.getAttribute('data-d');
+    ui[d].pos = Number(el.value);
+    document.getElementById('posv-' + d).textContent = fmt(ui[d].pos);
+  });
+
+  // Theme toggle. Follows the system setting until the user chooses.
+  var root = document.documentElement, themeBtn = document.getElementById('theme');
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+  }
+  setTheme(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    fresh();
+    renderAll();
+  });
+
+  fresh();
+  syncAll();
+  renderAll();
+})();
+</script>
+</body>
+</html>
