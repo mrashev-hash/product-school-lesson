@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight · Now / Next / Later Roadmap</title>
+<style>
+  :root {
+    --bg:#ffffff; --panel:#f3f4f6; --card:#ffffff; --ink:#111827; --muted:#4b5563; --line:#d1d5db;
+    --accent:#1e40af;
+    --now-t:#1e40af; --now-b:#dbeafe;
+    --next-t:#115e59; --next-b:#ccfbf1;
+    --later-t:#334155; --later-b:#e2e8f0;
+    --cut-t:#991b1b; --cut-b:#fee2e2;
+    --core-t:#1f2937; --core-b:#e5e7eb;
+    --adj-t:#5b21b6; --adj-b:#ede9fe;
+    --exp-t:#9a3412; --exp-b:#ffedd5;
+  }
+  [data-theme="dark"] {
+    --bg:#0f172a; --panel:#1e293b; --card:#162036; --ink:#e5e7eb; --muted:#9ca3af; --line:#334155;
+    --accent:#93c5fd;
+    --now-t:#bfdbfe; --now-b:#1e3a8a;
+    --next-t:#99f6e4; --next-b:#134e4a;
+    --later-t:#e2e8f0; --later-b:#334155;
+    --cut-t:#fecaca; --cut-b:#7f1d1d;
+    --core-t:#e5e7eb; --core-b:#374151;
+    --adj-t:#ddd6fe; --adj-b:#4c1d95;
+    --exp-t:#fed7aa; --exp-b:#7c2d12;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1120px; margin:0 auto; padding:28px 20px 64px; }
+  header { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:36px 0 10px; }
+  .sub { color:var(--muted); margin:0; }
+  .toggle { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer; font:inherit; }
+  .toggle:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .bluf { background:var(--panel); border-left:4px solid var(--accent); padding:14px 18px; border-radius:6px; margin-top:18px; }
+  .anchors { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px; }
+  .anchor { border:1px solid var(--line); border-radius:6px; padding:10px 12px; font-size:13.5px; background:var(--card); }
+  .anchor b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:4px; }
+  .mix { font-weight:600; margin:6px 0 0; }
+  .lanes { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+  .lane h3 { margin:0 0 4px; font-size:16px; }
+  .lane .note { color:var(--muted); font-size:13.5px; margin:0 0 10px; }
+  .card { border:1px solid var(--line); border-radius:8px; margin-bottom:10px; background:var(--card); }
+  .card summary { cursor:pointer; padding:10px 12px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+  .card summary::-webkit-details-marker { display:none; }
+  .card summary:hover { background:var(--panel); }
+  .card[open] summary { border-bottom:1px solid var(--line); }
+  .card .body { padding:10px 12px 12px; font-size:14px; }
+  .card .body p { margin:6px 0; }
+  .name { font-weight:600; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .chip { font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .c-now { color:var(--now-t); background:var(--now-b); }
+  .c-next { color:var(--next-t); background:var(--next-b); }
+  .c-later { color:var(--later-t); background:var(--later-b); }
+  .c-cut { color:var(--cut-t); background:var(--cut-b); }
+  .c-core { color:var(--core-t); background:var(--core-b); }
+  .c-adj { color:var(--adj-t); background:var(--adj-b); }
+  .c-exp { color:var(--exp-t); background:var(--exp-b); }
+  .q { font-size:12px; color:var(--ink); border:1px solid var(--line); padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .scores { font-size:12.5px; color:var(--muted); white-space:nowrap; }
+  .wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; background:var(--card); }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:var(--panel); color:var(--ink); font-weight:600; }
+  td { color:var(--ink); }
+  .note-block { color:var(--muted); font-size:13.5px; }
+  ol.overrides li { margin-bottom:8px; }
+  .decision { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:12px 16px; font-size:14px; margin-top:12px; }
+  footer { margin-top:40px; color:var(--muted); font-size:12.5px; }
+  code { font-size:12.5px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <div>
+    <h1>StreamLine Spotlight · Now / Next / Later</h1>
+    <p class="sub">Module 4 · Lab 1. Scored from the M2/M3 anchors. Click any card to expand it.</p>
+  </div>
+  <button class="toggle" id="theme" type="button" aria-pressed="false">Dark mode</button>
+</header>
+
+<section class="bluf">
+  <strong>Recommendation.</strong> Spend this cycle on watchlist sync (A11a) and resume sync (A12), which move cross-device completion. The Smart TV buffer drop-out fix (A13) is a guardrail, so it moves to Next, and this cycle we only baseline it. Discovery items are Time Sinkers this cycle.
+  <div class="anchors">
+    <div class="anchor"><b>Persona</b>Casual Browsers: mobile and Smart TV viewers, 2.3 sessions/week, 37% of base. Not yet validated by interviews.</div>
+    <div class="anchor"><b>Primary metric</b>Cross-device completion rate (started on one device, finished within 14 days). Target [X%], baseline not measured.</div>
+    <div class="anchor"><b>Moment of misery</b>Watchlist and resume don't follow the viewer between mobile and TV, so started titles never get finished.</div>
+    <div class="anchor"><b>Guardrails</b>Smart TV buffer drop-out rate (BUG-1042); Casual Browser cancellation rate. Team: 2 engineers, 1 designer, 3-week sprint.</div>
+  </div>
+</section>
+
+<h2>Now</h2>
+<p class="mix">Now lane mix (70 / 20 / 10): 100 Core / 0 Adjacent / 0 Explore. The 20 and 10 slots are empty because no Adjacent or Explore item scores Value 4 or 5 at the effort this team can absorb.</p>
+<div class="lanes">
+  <div class="lane" style="grid-column:1/-1">
+    <p class="note">One major project and one quick win.</p>
+    <details class="card" open>
+      <summary><span class="name">A11a · Watchlist sync, v1 (major project)</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Major Project</span><span class="scores">V5 / E3</span></span></summary>
+      <div class="body">
+        <p><b>Ships:</b> one watchlist per profile that can be added to and read from mobile and Smart TV.</p>
+        <p><b>Done when:</b> in QA, an add on one device appears on the other across the device pairs we support. The current sync-ticket count is recorded as the baseline. Target: end of week 3.</p>
+        <p><b>Metric link:</b> cross-device completion (north-star); fixes BUG-1058 (Critical; 340+ tickets) and UXR-06.</p>
+      </div>
+    </details>
+    <details class="card" open>
+      <summary><span class="name">A12 · Resume position sync (quick win)</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Quick Win</span><span class="scores">V4 / E2</span></span></summary>
+      <div class="body">
+        <p><b>Ships:</b> the resume position is saved per title and read on the other device.</p>
+        <p><b>Done when:</b> a title paused on the TV resumes at the same spot on mobile in QA, and resume accuracy is measured against a tolerance. The tolerance is not yet set; set it with Analytics before the sprint starts.</p>
+        <p><b>Dependency:</b> reuses A11a's store. If A11a slips, A12 slips too.</p>
+        <p><b>Metric link:</b> resume accuracy (leading indicator); BUG-1061, UXR-11.</p>
+      </div>
+    </details>
+    <div class="decision"><b>Not a lane item:</b> instrument and baseline the Smart TV buffer drop-out rate (BUG-1042) and the Casual Browser cancellation rate. No build work. Without these baselines, no target can be measured.</div>
+  </div>
+</div>
+
+<h2>Next</h2>
+<p class="note-block">Next is smaller than Later and holds the next one to two cycles.</p>
+<div class="lanes">
+  <div class="lane" style="grid-column:1/-1">
+    <details class="card">
+      <summary><span class="name">A11 · Watchlist sync, full rollout</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Major Project</span><span class="scores">V5 / E4</span></span></summary>
+      <div class="body"><p><b>Scope:</b> extend the v1 sync to all viewers and handle conflicts when both devices edit offline.</p></div>
+    </details>
+    <details class="card">
+      <summary><span class="name">A13 · Smart TV buffer drop-out fix (Tizen 2021+)</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Major Project</span><span class="scores">V4 / E4</span></span></summary>
+      <div class="body"><p><b>Scope:</b> reproduce the 7-of-10 failure, then fix the drop to the home screen after about 60 seconds of buffering. Verify against the guardrail baseline. Guardrail: BUG-1042, UXR-08.</p></div>
+    </details>
+  </div>
+</div>
+
+<h2>Later</h2>
+<p class="note-block">The biggest lane: explore bets and the rest of the backlog. Fill-Ins wait this quarter.</p>
+<div class="lanes">
+  <div class="lane" style="grid-column:1/-1">
+    <details class="card">
+      <summary><span class="name">A1 · Spotlight Curated Rail</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Fill-In</span><span class="scores">V2 / E2</span></span></summary>
+      <div class="body"><p><b>Outcome:</b> a hand-picked start for viewers who scroll without choosing.</p><p><b>Request from:</b> UXR-04, UXR-10. Thin evidence; does not touch the sync failure.</p></div>
+    </details>
+    <details class="card">
+      <summary><span class="name">A3 · Hidden Gem Badge</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Fill-In</span><span class="scores">V2 / E1</span></span></summary>
+      <div class="body"><p><b>Outcome:</b> surface under-watched, high-quality titles.</p><p><b>Request from:</b> M3 data, no interview.</p></div>
+    </details>
+    <details class="card">
+      <summary><span class="name">A6 · Spotlight Digest Email</span><span class="chips"><span class="chip c-adj">20 Adjacent</span><span class="q">Fill-In</span><span class="scores">V2 / E2</span></span></summary>
+      <div class="body"><p><b>Outcome:</b> weekly picks to re-engage lapsed viewers.</p><p><b>Request from:</b> M3 retention. No research evidence yet.</p></div>
+    </details>
+    <details class="card">
+      <summary><span class="name">A9 · Advanced Filter Engine</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Fill-In</span><span class="scores">V2 / E2</span></span></summary>
+      <div class="body"><p><b>Outcome:</b> narrow browsing by decade, language and runtime.</p><p><b>Request from:</b> Engineering. Does not fix descriptive search (BUG-1080).</p></div>
+    </details>
+    <details class="card">
+      <summary><span class="name">A14 · Autoplay trailers respect volume</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Fill-In</span><span class="scores">V2 / E1</span></span></summary>
+      <div class="body"><p><b>Outcome:</b> trailers respect the viewer's volume setting.</p><p><b>Request from:</b> BUG-1077 (Medium), UXR-05.</p></div>
+    </details>
+    <details class="card">
+      <summary><span class="name">A15 · Continue Watching hides finished titles</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Fill-In</span><span class="scores">V2 / E1</span></span></summary>
+      <div class="body"><p><b>Outcome:</b> finished titles leave Continue Watching at once.</p><p><b>Request from:</b> BUG-1121 (Low).</p></div>
+    </details>
+    <details class="card">
+      <summary><span class="name">A19 · Subtitle drift on long titles</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Fill-In</span><span class="scores">V1 / E2</span></span></summary>
+      <div class="body"><p><b>Outcome:</b> subtitles stay in sync on titles over 90 minutes.</p><p><b>Request from:</b> BUG-1099 (Low).</p></div>
+    </details>
+    <details class="card">
+      <summary><span class="name">A20 · Grey cover-art placeholders</span><span class="chips"><span class="chip c-core">70 Core</span><span class="q">Fill-In</span><span class="scores">V1 / E2</span></span></summary>
+      <div class="body"><p><b>Outcome:</b> no grey placeholders on slow connections.</p><p><b>Request from:</b> BUG-1104 (Low).</p></div>
+    </details>
+  </div>
+</div>
+
+<h2>Cut List</h2>
+<div class="wrap">
+<table>
+  <thead><tr><th>ID</th><th>Feature</th><th>Reason</th></tr></thead>
+  <tbody>
+    <tr><td>A2</td><td>"Why You'll Love This" Label</td><td>Time Sinker. AI copy with no evidence that it helps finishing.</td></tr>
+    <tr><td>A4</td><td>Mood-Based Entry Point</td><td>Time Sinker. Needs tagging of about 15,000 titles; interview-only evidence. Revisit after Casual Browsers are validated.</td></tr>
+    <tr><td>A5</td><td>Personalized Spotlight Queue</td><td>Time Sinker, Explore bet. An unproven AI model that doesn't address the sync failure.</td></tr>
+    <tr><td>A7</td><td>Curator Profiles</td><td>Time Sinker, Explore bet. One interview quote behind a new follow feature.</td></tr>
+    <tr><td>A8</td><td>Watch Party</td><td>Time Sinker, Explore bet. Sales origin only; no M2 or M3 evidence.</td></tr>
+    <tr><td>A10</td><td>Offline Download</td><td>Time Sinker, Adjacent. Licensing and storage cost; sales origin only.</td></tr>
+    <tr><td>A16</td><td>Descriptive search</td><td>Time Sinker. Real (BUG-1080), but not on the completion path this cycle.</td></tr>
+    <tr><td>A17</td><td>"Because you watched" de-duplication</td><td>Time Sinker. Real (BUG-1091, High), but not on the completion path this cycle. Rule-driven: change the rule, not the score, to bring it back.</td></tr>
+    <tr><td>A18</td><td>Faster cold start</td><td>Time Sinker. Heavy engineering for a Medium item.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Scoring</h2>
+<p class="note-block">Value (1 to 5): bug severity and volume, interview breadth, link to the primary metric or guardrails; interview-only items cap at 3. Effort (1 to 5): PM estimate, not yet sized by engineering. Quadrant: Value 4 or 5 is high; Effort 1 or 2 is low.</p>
+<div class="wrap">
+<table>
+  <thead><tr><th>ID</th><th>Feature</th><th>Value</th><th>Effort</th><th>Quadrant</th><th>Bucket</th><th>Lane</th><th>Rationale</th></tr></thead>
+  <tbody>
+    <tr><td>A1</td><td>Spotlight Curated Rail</td><td>2</td><td>2</td><td>Fill-In</td><td>70 Core</td><td>Later</td><td>Thin curated-pick evidence; doesn't touch the sync failure.</td></tr>
+    <tr><td>A2</td><td>"Why You'll Love This" Label</td><td>3</td><td>3</td><td>Time Sinker</td><td>70 Core</td><td>Cut</td><td>No evidence it helps viewers finish titles.</td></tr>
+    <tr><td>A3</td><td>Hidden Gem Badge</td><td>2</td><td>1</td><td>Fill-In</td><td>70 Core</td><td>Later</td><td>Cheap, but doesn't link to cross-device completion.</td></tr>
+    <tr><td>A4</td><td>Mood-Based Entry Point</td><td>3</td><td>4</td><td>Time Sinker</td><td>70 Core</td><td>Cut</td><td>Needs catalog tagging; interview-only evidence.</td></tr>
+    <tr><td>A5</td><td>Personalized Spotlight Queue</td><td>3</td><td>4</td><td>Time Sinker</td><td>10 Explore</td><td>Cut</td><td>Unproven AI model; doesn't address the sync failure.</td></tr>
+    <tr><td>A6</td><td>Spotlight Digest Email</td><td>2</td><td>2</td><td>Fill-In</td><td>20 Adjacent</td><td>Later</td><td>Retention channel with no research evidence.</td></tr>
+    <tr><td>A7</td><td>Curator Profiles</td><td>2</td><td>3</td><td>Time Sinker</td><td>10 Explore</td><td>Cut</td><td>One interview quote behind a new feature.</td></tr>
+    <tr><td>A8</td><td>Watch Party</td><td>1</td><td>4</td><td>Time Sinker</td><td>10 Explore</td><td>Cut</td><td>Sales origin only.</td></tr>
+    <tr><td>A9</td><td>Advanced Filter Engine</td><td>2</td><td>2</td><td>Fill-In</td><td>70 Core</td><td>Later</td><td>Doesn't fix descriptive search (BUG-1080).</td></tr>
+    <tr><td>A10</td><td>Offline Download</td><td>2</td><td>5</td><td>Time Sinker</td><td>20 Adjacent</td><td>Cut</td><td>Licensing and storage cost; sales origin only.</td></tr>
+    <tr><td>A11a</td><td>Watchlist sync, v1</td><td>5</td><td>3</td><td>Major Project</td><td>70 Core</td><td>Now</td><td>Fixes BUG-1058 (Critical) and the moment of misery.</td></tr>
+    <tr><td>A11</td><td>Watchlist sync, full rollout</td><td>5</td><td>4</td><td>Major Project</td><td>70 Core</td><td>Next</td><td>Extends v1 after it is proven.</td></tr>
+    <tr><td>A12</td><td>Resume position sync</td><td>4</td><td>2</td><td>Quick Win</td><td>70 Core</td><td>Now</td><td>Moves resume accuracy; reuses A11a's store.</td></tr>
+    <tr><td>A13</td><td>Smart TV buffer drop-out fix</td><td>4</td><td>4</td><td>Major Project</td><td>70 Core</td><td>Next</td><td>Guardrail; must not worsen; not sized this sprint.</td></tr>
+    <tr><td>A14</td><td>Autoplay respects volume</td><td>2</td><td>1</td><td>Fill-In</td><td>70 Core</td><td>Later</td><td>Real, but doesn't move the primary metric.</td></tr>
+    <tr><td>A15</td><td>Continue Watching hides finished</td><td>2</td><td>1</td><td>Fill-In</td><td>70 Core</td><td>Later</td><td>Cleanup item.</td></tr>
+    <tr><td>A16</td><td>Descriptive search</td><td>3</td><td>3</td><td>Time Sinker</td><td>70 Core</td><td>Cut</td><td>Real, but not on the completion path this cycle.</td></tr>
+    <tr><td>A17</td><td>"Because you watched" de-duplication</td><td>3</td><td>3</td><td>Time Sinker</td><td>70 Core</td><td>Cut</td><td>Real (High), but not on the completion path this cycle.</td></tr>
+    <tr><td>A18</td><td>Faster cold start</td><td>2</td><td>4</td><td>Time Sinker</td><td>70 Core</td><td>Cut</td><td>Heavy engineering for a Medium item.</td></tr>
+    <tr><td>A19</td><td>Subtitle drift</td><td>1</td><td>2</td><td>Fill-In</td><td>70 Core</td><td>Later</td><td>Low-severity hygiene.</td></tr>
+    <tr><td>A20</td><td>Grey cover-art placeholders</td><td>1</td><td>2</td><td>Fill-In</td><td>70 Core</td><td>Later</td><td>Low-severity hygiene.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Where I overrode the generic ranking</h2>
+<ol class="overrides">
+  <li><b>Discovery is not in Now,</b> even though it is the broadest complaint. Interview volume is not business impact, and the M3 bet is sync.</li>
+  <li><b>The playback fix moved to Next.</b> The earlier draft put it in Now, but two engineers can't build sync and the playback fix in one sprint. We baseline it this cycle.</li>
+  <li><b>Search and recommendation de-duplication are Cut this cycle,</b> though both are real bugs. The quadrant rule scores them as Time Sinkers.</li>
+  <li><b>The 20% revenue loss drives no score.</b> It is an unverified Finance figure.</li>
+</ol>
+
+<footer>
+  Sources: <code>01-product-thinking/problem-hook.md</code>, <code>02-discovery/ai-synthesis.md</code>, <code>02-discovery/competitive-and-journey.md</code>, <code>03-analytics/hypothesis-and-metrics.md</code>. Effort is provisional until engineering sizes the Now items. No metric baselines exist yet.
+</footer>
+
+</main>
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('theme');
+  var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    btn.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  }
+  apply(prefersDark ? 'dark' : 'light');
+  btn.addEventListener('click', function () {
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
