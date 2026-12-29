@@ -6,7 +6,7 @@
 
 ## Responses
 
-- **Role, who are you solving for?:** Subscribers who watch on mobile and Smart TV and need to decide what to watch next. Evidence is from viewers in the interview set (UXR-01, UXR-12, UXR-06, UXR-11, UXR-08). _[Confirm persona name and segment. StreamLine Spotlight (B2C) is the path committed in `problem-hook.md`. The persona in that file is "loyal StreamLine subscribers who watch on mobile and Smart TV."]_
+- **Role, who are you solving for?:** Casual Browsers: mobile and Smart TV viewers who need to decide what to watch next (2.3 sessions/week, 37% of the base, per the M3 segment data). Interview evidence comes from heavier viewers (UXR-01, UXR-12, UXR-06, UXR-11, UXR-08). No interview is tagged to Casual Browsers yet, so the segment is not yet validated by interviews.
 
 - **Goal, what is this user ultimately trying to achieve?:** Find something worth watching quickly, then watch it through to the end, on whichever device they are using.
 
@@ -50,7 +50,7 @@
 
 Built from the Exercise 1 executive summary. Each stage replaces a current workaround with an in-product step. These are design hypotheses to test, not validated outcomes.
 
-**Persona:** Loyal StreamLine subscriber on mobile and Smart TV who wants to find something worth watching and finish it. [Name the persona and confirm the segment.]
+**Persona:** Casual Browser on mobile and Smart TV (2.3 sessions/week, 37% of the base) who wants to find something worth watching and finish it. [Segment not yet validated by interviews.]
 
 | Stage | Today's workaround | Future-state step | What it must fix | Evidence |
 |---|---|---|---|---|
@@ -64,13 +64,13 @@ Built from the Exercise 1 executive summary. Each stage replaces a current worka
 
 **Hypotheses to validate:** Fixing sync and playback keeps viewers who already started (Stage 3 and 4). Mood browsing and curated picks help viewers start (Stages 1 and 2). Both are assumptions until tested.
 
-### Loyal persona: Priya, 34 (heavy viewer, 14 years)
+### Secondary evidence: Priya, 34 (heavy viewer, 14 years)
 
 - **Role:** A long-time subscriber who watches heavily and wants something new to watch each night.
 - **Goal:** Find a title she actually wants to watch, instead of scrolling until she gives up.
 - **Friction:** "I open the app, scroll for like twenty minutes, and close it without watching anything. There's 15,000 titles but nothing I actually want. I ended up going back to a DVD." (UXR-01)
 - **External workaround:** A DVD. It sits outside StreamLine, the same kind of exit as Tom's competitor emails.
-- **Status:** The notes don't say whether she still subscribes. Confirm before calling her loyal in the deck.
+- **Status:** She is a heavy viewer, not a Casual Browser, so she is evidence for the sync failure, not the persona. The notes don't say whether she still subscribes.
 
 | Stage | Priya's current workaround | Future-state step | Evidence |
 |---|---|---|---|

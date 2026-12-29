@@ -98,16 +98,101 @@ Two slots: one major project and one quick win, both Core.
 
 ## PRD snippets
 
-**Scenario: cross-device watchlist and resume (Now #1 and #2)**
+**Watchlist & Resume Sync (Now: A11a + A12)** · Author: Me · Status: Draft · Target: High-Fidelity Prototype
 
-- **Problem:** Viewers who start a title on one device can't continue it on another. The watchlist doesn't sync between mobile and Smart TV, and resume resets to 0:00 (UXR-06, UXR-11, BUG-1058, BUG-1061).
-- **Target user:** Casual Browsers (M3). *Pending validation:* no interview is tagged to this segment. Heavy viewers such as Priya (UXR-01) are the secondary user.
-- **Why now:** BUG-1058 is Critical with 340+ tickets this quarter. The competitor-trial risk in the problem hook is not in the research and is unverified.
-- **Proposed solution:** One watchlist and one resume position per profile, shared across mobile and Smart TV.
-- **Success metrics:** North-star: cross-device completion rate. Leading: resume accuracy; sync-related tickets below the current 340+ per quarter. Guardrails: Smart TV buffer drop-out rate, Casual Browser cancellation rate.
-- **Non-goals:** Recommendation changes (#7), search (#6), autoplay behaviour (#4). Playback is covered only as a guardrail fix (#3), not as part of this bet.
-- **Risks and open questions:** The BUG-1061 "top driver" claim is unverified. Effort is not engineering-validated. The persona is not validated by interviews. Interview coverage of sync is thin (UXR-06 and UXR-11 in a sample of 11).
+### 1. The big picture
+
+**Vision:** A title a viewer starts on one screen is waiting for them on the next, at the exact minute they stopped.
+
+**Press release.** StreamLine Spotlight now keeps your watchlist and resume position in step across your phone and Smart TV. Save a film on the bus and it is on the couch when you get home. Pause a documentary at 40 minutes and it opens at 40 minutes on the other screen. Casual Browsers, who watch 2.3 times a week, no longer rebuild their place each time they switch devices.
+
+Before this release, a title added on mobile never reached the TV, and a paused title restarted at 0:00 on any other device, so started titles were never finished (UXR-06, UXR-11, BUG-1058 Critical, BUG-1061). Smart TV playback stability is a separate fix and is not part of this release.
+
+**Success metrics**
+- **Primary:** cross-device completion rate (titles started on one device and finished within 14 days). Target: [X%] over baseline. Baseline not yet measured.
+- **Leading:** resume accuracy, meaning the share of cross-device resumes that start within tolerance of the last paused position. Target: [Y%]. Baseline not yet measured.
+- **Guardrail:** Smart TV buffer drop-out rate (BUG-1042). No increase vs baseline; target below [Z%]. Also Casual Browser cancellation rate, no increase vs a matched non-exposed baseline.
+
+Why now: M3 segment data shows Casual Browsers churn 14 points less when Spotlight-exposed. The persona is not yet validated by interviews.
+
+### 2. The details
+
+**User stories**
+
+1. **As a** Casual Browser on mobile, **I want** a title I save to appear on my Smart TV, **so that** I can start it on the big screen without searching for it again.
+   - Saving on mobile adds the title to the TV watchlist for the same profile.
+   - The save still applies if the TV was offline at the time, once it reconnects.
+2. **As a** Casual Browser who paused a title on the TV, **I want** to resume it on mobile at the same spot, **so that** I don't restart something I already started.
+   - Pausing saves the position.
+   - Opening the title on the other device starts at the saved position.
+   - If the saved position is past the end of the title, it starts at 0:00 with no error.
+3. **As a** Casual Browser, **I want** to see whether my list is up to date, **so that** I trust a title I saved will still be there.
+   - The watchlist shows "Synced [time]" after the last successful sync.
+   - It shows "Waiting to sync (n)" while changes are queued.
+   - It never shows "Synced" while changes are pending.
+
+**Screens to build (exactly 3)**
+
+1. **Entry point: title detail (mobile).** Title art and title name. A "Save to watchlist" button. A "Resume at 40:12" button, shown only when a saved position exists from another device. A "Waiting to sync" badge when a change is queued.
+2. **Feature core: watchlist (both devices).** List of saved titles, each with a progress bar and saved time. A status line at the top: "Synced [time]" or "Waiting to sync (n)". A remove action per title. Opening a title uses the saved position.
+3. **Success and confirmation.** After saving: "Saved. On your TV now," with the device name and a Done button. After resuming: "Resumed at 40:12 on mobile," with a Done button.
+
+**Functional requirements (from Must Have)**
+
+- **FR1.** A watchlist add or remove on one device appears on the other device for the same profile within [N] seconds when both are online. N is set with Engineering. The prototype shows the change instantly.
+- **FR2.** A pause saves the position to within [tolerance] seconds. The same title opened on another device starts at that position in 100% of QA test cases.
+- **FR3.** No lost changes. Any add, remove or resume saved offline is applied on reconnect, with zero losses across QA offline and online cycles.
+- **FR4.** If a saved position is past the end of the title, the title starts at 0:00 with no error.
+- **FR5.** Conflicting edits resolve by last write wins, using the timestamp. No title appears twice in the list after a merge, in 100% of QA cases.
+- **FR6.** "Synced" is shown only when no changes are pending.
+
+**Smart behaviours (If / Then)**
+
+| Situation | Outcome |
+|---|---|
+| Title saved on mobile while the TV is off | Mobile shows "Waiting to sync (1)". The title appears on the TV once it reconnects. |
+| Title saved on mobile while the TV is on and online | The title appears on the TV within the FR1 window, with no user action. |
+| Title paused on TV at 40:12, then opened on mobile | Mobile starts at 40:12. |
+| Saved position is past the end of the title | The title starts at 0:00. No error. |
+| Same title removed on mobile and added on TV, both offline | Last write wins by timestamp. The title appears once. |
+| Device offline for the whole session | No changes are lost. "Waiting to sync (n)" stays visible until reconnect. |
+
+**Technical constraints (what not to build)**
+
+- No external APIs, no real backend, no login. The prototype simulates two devices on one page with shared state, using `useState` only. A profile is a name selected in the prototype.
+- No playback engine. A resume position is a stored timestamp.
+- No changes to recommendations, search or autoplay.
+- No Smart TV buffer fix.
+
+### 3. The logistics
+
+**Features out (from Won't Have)**
+
+- Offline conflict handling beyond last write wins (A11 full rollout, Next).
+- Smart TV buffer drop-out fix (A13, Next). Baseline only this cycle.
+- Full rollout to all viewers (A11, Next). Beta with the Casual Browser cohort first.
+- Autoplay volume (A14), Continue Watching cleanup (A15), recommendations, search and mood browsing (Cut or Later).
+
+**Edge cases**
+
+- **Device offline for days.** The queue grows and the status line shows the count. Nothing is dropped.
+- **Device storage full.** Show "Can't save: storage full." Never drop a change silently.
+- **Both devices edit the same title offline.** Last write wins. The viewer sees the final state, with no duplicate.
+- **Safety and hallucination guard.** A "Synced" label or a resume time appears only when it is backed by a stored record. The Resume button is hidden when no saved position exists. Nothing in this feature is AI-generated.
+
+**Decision log (2 scope-protecting choices)**
+
+1. **Last write wins, not a merge screen.** A merge screen adds a decision the viewer does not need and would not fit the 3-week build. Revisit if QA finds lost edits.
+2. **Resume opens at the saved spot automatically, with no prompt.** A prompt adds a tap to every resume. The misery is lost time, not a wrong resume. Revisit if the Casual Browser cohort reports wrong resumes.
+
+**Evals (3 targets)**
+
+1. **Accuracy:** share of cross-device resumes that start within [tolerance] seconds of the last paused position. Target [Y%]. Baseline not yet measured.
+2. **Time-on-task:** seconds from opening the second device to playing the title at the saved spot. Target: under [N] seconds, set with Analytics.
+3. **Safety triggers:** lost-change events and "Synced" shown while changes are pending. Target: zero in QA. Any non-zero result blocks release.
 
 ## Wireframes / prototype
 
-_Not started. No prototype exists yet. Add a link here once one is built and shared._
+Prototype: `04-roadmap/prototype.html` (single file, open in any browser; light and dark mode).
+
+_What it demonstrates: the moment of misery end to end. A title saved on the phone appears on the Smart TV, a position paused on the TV resumes on the phone, and a change made offline shows "Waiting to sync" until reconnect._

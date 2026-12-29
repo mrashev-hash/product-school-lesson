@@ -22,11 +22,11 @@ _The 20% projected subscription revenue loss is an assumption based on figures p
 
 ## 4. Problem hook
 
-> We must protect a projected 20% of subscription revenue by fixing the cross-device sync failure that drops loyal viewers' watchlists and resume positions between mobile and TV, because competitor trials are about to give them a reason to leave.
+> We must protect a projected 20% of subscription revenue by fixing the cross-device sync failure that drops Casual Browsers' watchlists and resume positions between mobile and TV, because competitor trials are about to give them a reason to leave.
 
 ## 5. Value proposition
 
-> For **loyal StreamLine subscribers who watch on mobile and Smart TV**, we will **keep their watchlists and resume positions in sync across every device so they finish what they start** because **competitor trials are about to give them a reason to leave**.
+> For **Casual Browsers who watch on mobile and Smart TV**, we will **keep their watchlists and resume positions in sync across every device so they finish what they start** because **competitor trials are about to give them a reason to leave**.
 
 ## 6. Cold-read self-review
 
