@@ -10,7 +10,7 @@
 
 _Drafting notes:_
 - _The hypothesis is scoped to sync and resume. Playback (BUG-1042) is a guardrail, not the bet, because drop-outs are still a precondition for completion._
-- _Persona is Casual Browsers (2.3 sessions/week, 37% of base), chosen over the M2 "loyal" persona because the segment data shows the largest LTV pool and the churn effect. This is a recommendation pending confirmation. The M1 problem hook and value proposition still say "loyal" and need to be updated to match._
+- _Persona is Casual Browsers (2.3 sessions/week, 37% of base), chosen over the M2 "loyal" persona because the segment data shows the largest LTV pool and the churn effect. This is a recommendation pending confirmation. The M1 problem hook and value proposition now name Casual Browsers to match._
 - _The only placeholder left is [X%], which needs a completion baseline from Analytics._
 
 ## Success metrics

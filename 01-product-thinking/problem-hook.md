@@ -14,7 +14,7 @@ Chosen because the research covers existing subscribers on mobile and Smart TV, 
 
 _The 20% projected subscription revenue loss is an assumption based on figures provided by Finance. It is not in the research notes or `ai-synthesis.md`._
 
-> If we do nothing for 12 months, the company will lose a projected 20% of subscription revenue as loyal viewers leave for competitors.
+> If we do nothing for 12 months, the company will lose a projected 20% of subscription revenue as Casual Browser viewers leave for competitors.
 
 ## 3. The moment of misery
 
